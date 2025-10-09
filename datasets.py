@@ -6,7 +6,7 @@ import torch
 from torchvision import transforms, datasets
 
 class CIFAR100FewShot:
-    def __init__(self, root="./data", image_size=224, seed=42):
+    def __init__(self, root="/mnt/DATA1/vivekananda/cifar_data", image_size=224, seed=42):
         """
         Loads CIFAR100 (train + test) then splits classes into train/val/test class splits.
         We'll keep images as PIL and apply transforms when sampling tasks.
