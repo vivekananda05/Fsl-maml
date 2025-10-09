@@ -16,6 +16,6 @@ CFG = {
     "train_classes": 80,
     "val_classes": 10,
     "test_classes": 10,
-    "save_path": "/mnt/DATA1/vivekananda/fsl_project/maml_mobilenet_cifar100.pth",
+    "save_path": "/mnt/DATA1/vivekananda/fsl_output/maml_mobilenet_cifar100.pth",
     "log_interval": 50
 }
