@@ -13,5 +13,9 @@ CFG = {
     "image_size": 224,       # resize for MobileNet
     "num_workers": 4,
     "seed": 42,
+    "train_classes": 80,
+    "val_classes": 10,
+    "test_classes": 10,
     "save_path": "/mnt/DATA1/vivekananda/fsl_project/maml_mobilenet_cifar100.pth",
+    "log_interval": 50
 }
