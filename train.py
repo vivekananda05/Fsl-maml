@@ -6,9 +6,10 @@ from model import MetaMobileNet
 from maml import MAMLTrainer
 from tqdm import tqdm
 
-@torch.no_grad()
+#@torch.no_grad()
 def evaluate_meta(model, cfg, meta_loader, steps=50):
     """Evaluate model meta-performance on validation tasks."""
+    model = model.to(cfg["device"]) 
     model.eval()
     losses, accs = [], []
     trainer = MAMLTrainer(model, cfg)
@@ -49,7 +50,7 @@ def main():
                                 n_way=cfg["n_way"], k_shot=cfg["k_shot"],
                                 q_query=cfg["q_query"], seed=cfg["seed"]+1)
 
-    model = MetaMobileNet(num_classes=cfg["n_way"], pretrained=False)
+    model = MetaMobileNet(num_classes=cfg["n_way"], weights=None).to(cfg["device"])
     trainer = MAMLTrainer(model, cfg)
     print("Starting MAML meta-training...")
 
@@ -76,10 +77,15 @@ def main():
             meta_acc /= len(batch)
             meta_loss.backward()
             trainer.outer_opt.step()
+            if torch.cuda.is_available():
+                torch.cuda.empty_cache()
+
             epoch_losses.append(meta_loss.item())
             epoch_accs.append(meta_acc)
             pbar.set_postfix({"loss": f"{meta_loss.item():.4f}", "acc": f"{meta_acc:.2f}"})
 
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
         # Validation phase
         val_loss, val_acc = evaluate_meta(model, cfg, val_loader, steps=50)
 
