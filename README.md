@@ -24,7 +24,7 @@ MAML learns a meta-initialization such that the model can adapt rapidly to new t
 
 
 <p align="center">
-  <img src="Screenshot from 2025-10-12 16-51-10.png" alt="MAML Architecture Diagram" width="350"/>
+  <img src="maml_reference.png" alt="MAML Architecture Diagram" width="350"/>
 </p>  
 
 The diagram above illustrates MAML’s training loop:
