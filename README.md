@@ -12,7 +12,7 @@ The goal is to learn an initialization that generalizes well across unseen tasks
 This repository implements MAML for image classification tasks, emphasizing **efficiency**, **clarity**, and **reproducibility**.
 
 ---
-## 📖 MAML: Reference
+## 📖 MAML
 
 - **Paper**: *Model-Agnostic Meta-Learning for Fast Adaptation of Deep Networks* (ICML 2017) 
 - **Authors**: Chelsea Finn, Pieter Abbeel, Sergey Levine  
