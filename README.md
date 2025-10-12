@@ -4,17 +4,6 @@ This repository presents a **complete PyTorch implementation** of **Model-Agnost
 
 ---
 
-## 🌟 Highlights
-
-✅ Full **MAML** implementation (from scratch)  
-✅ Lightweight **MobileNetV3-Small** backbone  
-✅ Supports **CIFAR-100** and **CUB-200-2011**  
-✅ Customizable **N-way K-shot** tasks  
-✅ Automatic **training curve plotting**  
-✅ Compatible with **multi-core CPU clusters** and **GPUs**  
-
----
-
 ## 📘 Overview
 
 **Model-Agnostic Meta-Learning (MAML)** enables models to rapidly adapt to new tasks with only a few samples.  
