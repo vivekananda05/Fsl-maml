@@ -14,17 +14,18 @@ This repository implements MAML for image classification tasks, emphasizing **ef
 ---
 ## 📖 MAML: Reference
 
-- **Paper**: *Model-Agnostic Meta-Learning for Fast Adaptation of Deep Networks* (ICML 2017) :contentReference[oaicite:4]{index=4}  
+- **Paper**: *Model-Agnostic Meta-Learning for Fast Adaptation of Deep Networks* (ICML 2017) 
 - **Authors**: Chelsea Finn, Pieter Abbeel, Sergey Levine  
-- **PDF / Full Text**: [Proceedings of MLR — Finn et al. 2017](https://proceedings.mlr.press/v70/finn17a/finn17a.pdf) :contentReference[oaicite:5]{index=5}  
+- **PDF / Full Text**: [Proceedings of MLR — Finn et al. 2017](https://proceedings.mlr.press/v70/finn17a/finn17a.pdf)
 
 MAML learns a meta-initialization such that the model can adapt rapidly to new tasks using only a few gradient steps.
 
 ## 🏗 Algorithm Flow
 
 
-::contentReference[oaicite:6]{index=6}
-  
+<p align="center">
+  <img src="Screenshot from 2025-10-12 16-51-10.png" alt="MAML Architecture Diagram" width="350"/>
+</p>  
 
 The diagram above illustrates MAML’s training loop:
 
