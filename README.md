@@ -20,7 +20,21 @@ This repository implements MAML for image classification tasks, emphasizing **ef
 
 MAML learns a meta-initialization such that the model can adapt rapidly to new tasks using only a few gradient steps.
 
----
+## 🏗 Algorithm Flow
+
+
+::contentReference[oaicite:6]{index=6}
+  
+
+The diagram above illustrates MAML’s training loop:
+
+1. Start with meta-parameters θ  
+2. Sample a task, get support (train) and query (test) splits  
+3. Perform **inner-loop adaptation** on the support set → θ′  
+4. Evaluate θ′ on the query set and compute loss  
+5. Backpropagate through the adaptation steps and update θ (outer loop)
+
+---   
 
 ## 🧩 Architecture Overview
 
