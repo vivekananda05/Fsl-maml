@@ -1,4 +1,3 @@
-# utils.py
 import random
 import numpy as np
 import torch
@@ -16,7 +15,7 @@ def accuracy(logits, labels):
     correct = (preds == labels).sum().item()
     return 100.0 * correct / labels.size(0)
 
-def plot_training_curves(train_losses, val_losses, train_accs, val_accs, save_path="/mnt/DATA1/vivekananda/fsl_output/training_curves.png"):
+def plot_training_curves(train_losses, val_losses, train_accs, val_accs, save_path="maml_training_curves.png"):
     plt.figure(figsize=(12,5))
     plt.subplot(1,2,1)
     plt.plot(train_losses, label='Train Meta-Loss', marker='o')
