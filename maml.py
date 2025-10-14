@@ -9,7 +9,7 @@ class MAMLTrainer:
         self.model = model.to(cfg["device"])
         self.cfg = cfg
         self.device = cfg["device"]
-        self.outer_opt = optim.Adam(self.model.parameters(), lr=cfg["meta_lr"])
+        self.outer_opt = optim.Adam(self.model.parameters(), lr=cfg["meta_lr"], weight_decay=1e-4)
         self.loss_fn = nn.CrossEntropyLoss()
 
     def forward_with_weights(self, model, x, fast_weights=None):
