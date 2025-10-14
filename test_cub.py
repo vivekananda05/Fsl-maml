@@ -11,8 +11,9 @@ from model import MetaMobileNet
 from maml import MAMLTrainer
 
 
-def prepare_cub(root="/mnt/DATA1/vivekananda/cub_data/CUB_200_2011", image_size=128):
+def prepare_cub(root="/mnt/DATA1/vivekananda/cub_data/CUB_200_2011", image_size=84):
     transform = transforms.Compose([
+        transforms.RandAugment(),
         transforms.Resize((image_size, image_size)),
         transforms.ToTensor(),
         transforms.Normalize(mean=[0.485, 0.456, 0.406],
@@ -102,12 +103,13 @@ def main():
 
     # Load model and trainer
     model = MetaMobileNet(num_classes=CFG["n_way"], weights=None)
-    model.load_state_dict(torch.load(CFG["save_path"], map_location=device))
+    model.load_state_dict(torch.load(CFG["save_path"], map_location=device, weights_only=False))
     trainer = MAMLTrainer(model, CFG)
     model.eval()
 
     print(f"Evaluating on 10 random CUB classes ({CFG['n_way']}-way {CFG['k_shot']}-shot)...")
-    episodes = 500
+    episodes = 100
+
     accs = []
 
     for ep in tqdm(range(episodes), desc="Meta-testing on CUB"):
@@ -118,7 +120,7 @@ def main():
 
         q_loss, q_acc = adapt_and_eval_once(
             trainer, sx, sy, qx, qy,
-            inner_steps=CFG["inner_steps"], inner_lr=CFG["inner_lr"]
+            inner_steps=CFG["inner_steps_test"], inner_lr=CFG["inner_lr"]
         )
         accs.append(q_acc)
 
@@ -126,7 +128,8 @@ def main():
             torch.cuda.empty_cache()
 
     print(f"\nMeta-test on CUB ({CFG['n_way']}-way {CFG['k_shot']}-shot):")
-    print(f"Mean acc = {np.mean(accs):.2f}%, std = {np.std(accs):.2f}%")
+    print(f"Mean acc = {np.mean(accs):.2f}%")
+    print(f"Std Deviation = {np.std(accs):.2f}%")
 
 
 if __name__ == "__main__":

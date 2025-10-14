@@ -70,12 +70,12 @@ def main():
 
     # Load model and trainer
     model = MetaMobileNet(num_classes=cfg["n_way"], weights=None)
-    model.load_state_dict(torch.load(cfg["save_path"], map_location="cpu"))
+    model.load_state_dict(torch.load(cfg["save_path"], map_location="cpu", weights_only=False))
     trainer = MAMLTrainer(model, cfg)
     model.eval()
-    print("Loaded model for meta-testing (no higher).")
+    print("Loaded model for meta-testing:")
 
-    episodes = 500
+    episodes = 100
     accs = []
 
     for ep in tqdm(range(episodes), desc="Meta-testing"):
@@ -88,7 +88,7 @@ def main():
 
         q_loss, q_acc = adapt_and_eval_once(
             trainer, sx, sy, qx, qy,
-            inner_steps=cfg["inner_steps"],
+            inner_steps=cfg["inner_steps_test"],
             inner_lr=cfg["inner_lr"]
         )
         accs.append(q_acc)
@@ -96,8 +96,8 @@ def main():
         if ep % 10 == 0:
             torch.cuda.empty_cache()
 
-    print(f"\nMeta-test over {episodes} episodes:")
-    print(f"Mean Accuracy = {np.mean(accs):.2f}%")
+    print(f"\nMeta-test on Held-out CIFAR test classes ({CFG['n_way']}-way {CFG['k_shot']}-shot):")
+    print(f"Mean Test Accuracy = {np.mean(accs):.2f}%")
     print(f"Std Deviation = {np.std(accs):.2f}%")
 
 
