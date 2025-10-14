@@ -6,7 +6,7 @@ import torch
 from torchvision import transforms, datasets
 
 class CIFAR100FewShot:
-    def __init__(self, root="/mnt/DATA1/vivekananda/cifar_data", image_size=224, seed=42):
+    def __init__(self, root="/mnt/DATA1/vivekananda/cifar_data", image_size=84, seed=42):
         """
         Loads CIFAR100 (train + test) then splits classes into train/val/test class splits.
         We'll keep images as PIL and apply transforms when sampling tasks.
@@ -31,6 +31,7 @@ class CIFAR100FewShot:
         self.rng.shuffle(self.all_classes)
 
         self.transform = transforms.Compose([
+            transforms.RandAugment(),
             transforms.Resize((image_size, image_size)),
             transforms.ToTensor(),
             transforms.Normalize(mean=[0.485,0.456,0.406], std=[0.229,0.224,0.225])
@@ -43,7 +44,7 @@ class CIFAR100FewShot:
         test = self.all_classes[n_train+n_val:n_train+n_val+n_test]
         return train, val, test
 
-    def sample_task(self, class_subset, n_way=5, k_shot=1, q_query=15):
+    def sample_task(self, class_subset, n_way=10, k_shot=1, q_query=10):
         """
         Sample one N-way K-shot task from provided class_subset (list of class ids).
         Returns support_x, support_y, query_x, query_y as tensors.
@@ -75,8 +76,8 @@ class CIFAR100FewShot:
 
 
 class MetaDataLoader:
-    def __init__(self, fewshot_ds:CIFAR100FewShot, class_subset, meta_batch_size=4,
-                 n_way=5, k_shot=1, q_query=15, seed=42):
+    def __init__(self, fewshot_ds:CIFAR100FewShot, class_subset, meta_batch_size=16,
+                 n_way=10, k_shot=1, q_query=10, seed=42):
         self.ds = fewshot_ds
         self.class_subset = class_subset
         self.meta_batch_size = meta_batch_size
