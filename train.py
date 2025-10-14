@@ -38,7 +38,7 @@ def main():
         n_test=cfg["test_classes"]
     )
 
-    print(f"Train={len(train_classes)} classes, Val={len(val_classes)}, Test={len(test_classes)}")
+    print(f"Train={len(train_classes)} classes, Val={len(val_classes)} classes, Test={len(test_classes)} classes")
 
     # Meta loaders
     train_loader = MetaDataLoader(ds, class_subset=train_classes,
@@ -48,7 +48,7 @@ def main():
     val_loader = MetaDataLoader(ds, class_subset=val_classes,
                                 meta_batch_size=cfg["meta_batch_size"],
                                 n_way=cfg["n_way"], k_shot=cfg["k_shot"],
-                                q_query=cfg["q_query"], seed=cfg["seed"]+1)
+                                q_query=cfg["q_query"], seed=cfg["seed"])
 
     model = MetaMobileNet(num_classes=cfg["n_way"], weights=None).to(cfg["device"])
     trainer = MAMLTrainer(model, cfg)
@@ -59,7 +59,7 @@ def main():
     train_accs, val_accs = [], []
 
     for epoch in range(cfg["epochs"]):
-        print(f"\n🔹 Epoch {epoch+1}/{cfg['epochs']}")
+        print(f"\n Epoch {epoch+1}/{cfg['epochs']}")
         model.train()
         epoch_losses, epoch_accs = [], []
 
@@ -107,9 +107,7 @@ def main():
 
     # Plot curves
     plot_training_curves(train_losses, val_losses, train_accs, val_accs,
-                         save_path="/mnt/DATA1/vivekananda/fsl_output/maml_training_curves.png")
+                         save_path="/mnt/DATA1/vivekananda/fsl_output/maml_training_curves_2.png")
 
 if __name__ == "__main__":
     main()
-
-
