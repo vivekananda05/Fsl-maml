@@ -69,7 +69,7 @@ def main():
     print("Using held-out test classes:", test_classes)
 
     # Load model and trainer
-    model = MetaMobileNet(num_classes=cfg["n_way"], weights=None)
+    model = MetaMobileNet(num_classes=cfg["n_way"], pretrained=False)
     model.load_state_dict(torch.load(cfg["save_path"], map_location="cpu", weights_only=False))
     trainer = MAMLTrainer(model, cfg)
     model.eval()

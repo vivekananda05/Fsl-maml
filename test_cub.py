@@ -68,7 +68,7 @@ def adapt_and_eval_once(trainer, support_x, support_y, query_x, query_y, inner_s
         logits = trainer.forward_with_weights(model, support_x, fast_weights)
         loss = loss_fn(logits, support_y)
 
-        # Compute gradients safely
+        
         grads = torch.autograd.grad(loss, fast_weights.values(),
                                     create_graph=False, allow_unused=True)
 
@@ -102,7 +102,7 @@ def main():
     print(f"Total CUB classes: {len(class_to_indices)}")
 
     # Load model and trainer
-    model = MetaMobileNet(num_classes=CFG["n_way"], weights=None)
+    model = MetaMobileNet(num_classes=CFG["n_way"], pretrained=False)
     model.load_state_dict(torch.load(CFG["save_path"], map_location=device, weights_only=False))
     trainer = MAMLTrainer(model, CFG)
     model.eval()

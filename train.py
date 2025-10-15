@@ -50,7 +50,7 @@ def main():
                                 n_way=cfg["n_way"], k_shot=cfg["k_shot"],
                                 q_query=cfg["q_query"], seed=cfg["seed"])
 
-    model = MetaMobileNet(num_classes=cfg["n_way"], weights=None).to(cfg["device"])
+    model = MetaMobileNet(num_classes=cfg["n_way"], pretrained=True).to(cfg["device"])
     trainer = MAMLTrainer(model, cfg)
     print("Starting MAML meta-training...")
 
@@ -107,7 +107,7 @@ def main():
 
     # Plot curves
     plot_training_curves(train_losses, val_losses, train_accs, val_accs,
-                         save_path="/mnt/DATA1/vivekananda/fsl_output/maml_training_curves_2.png")
+                         save_path="/mnt/DATA1/vivekananda/fsl_output/maml_training_curves_7.png")
 
 if __name__ == "__main__":
     main()
