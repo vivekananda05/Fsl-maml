@@ -171,9 +171,8 @@ Below are the summarized results:
 
 **Final Training Accuracy:** ≈ **77.98%**  
 **Final Validation Accuracy:** ≈ **43.52%**
-
-
 The maximum validation is 44.95% at 16th epoch
+
 ---
 
 ## 🧪 Meta-Testing
