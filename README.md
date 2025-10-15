@@ -98,17 +98,21 @@ cub_data/CUB_200_2011/
 
 ```python
 CFG = {
-    "n_way": 10,
-    "k_shot": 1,
-    "q_query": 10,
-    "meta_batch_size": 16,
-    "inner_steps": 1,
-    "inner_lr": 0.4,
-    "meta_lr": 1e-4,
-    "epochs": 50,
-    "image_size": 84,
+    "n_way": 10,             # 10-way 
+    "k_shot": 1,             # 1-shot
+    "q_query": 10,           # 15 query samples per class
+    "meta_batch_size": 16,   # number of tasks per meta-update
+    "inner_steps_test": 50,  # number of adaptation steps for testing
+    "inner_lr": 0.4,         # inner-loop learning rate
+    "meta_lr": 1e-4,         # outer-loop learning rate
+    "epochs": 30,            # meta-training epochs
     "device": "cuda" if torch.cuda.is_available() else "cpu",
-    "save_path": "fsl_output/maml_mobilenet_cifar100.pth"
+    "image_size": 84,        # resize for MobileNet
+    "seed": 42,
+    "train_classes": 80,
+    "val_classes": 10,
+    "test_classes": 10,
+    "save_path": "/mnt/DATA1/vivekananda/fsl_output/maml_mobilenet_cifar100_7.pth"
 }
 ```
 
@@ -151,10 +155,10 @@ fsl_output/maml_training_curves.png
 
 Example output:
 ```
-🔹 Epoch 1/50
-Meta-train steps: 100%|████████████████████| 200/200 [00:43<00:00, 4.63it/s, loss=2.27, acc=19.0]
-Epoch 1: TrainLoss=2.27, TrainAcc=19.0, ValLoss=2.05, ValAcc=22.1
-Model saved (best val acc 22.1%)
+Epoch 16/30
+Meta-train steps: 100%|██████████| 200/200 [07:09<00:00,  2.15s/it, loss=0.7237, acc=74.38]
+ Epoch 16: TrainLoss=0.7915, TrainAcc=72.38, ValLoss=1.6433, ValAcc=44.95
+ Model saved (best val acc 44.95%)
 ```
 ---
 
@@ -163,15 +167,7 @@ Model saved (best val acc 22.1%)
 The model was trained on **CIFAR-100** (10-way 1-shot) for 30 epochs.  
 Below are the summarized results:
 
-| Epoch | Train Loss | Train Acc (%) | Val Loss | Val Acc (%) |
-|:------:|:-----------:|:--------------:|:---------:|:------------:|
-| 1 | 2.2737 | 19.0 | 2.0512 | 22.1 |
-| 5 | 1.8521 | 27.8 | 1.7424 | 29.3 |
-| 10 | 1.5749 | 33.4 | 1.4621 | 35.2 |
-| 15 | 1.3245 | 39.8 | 1.2973 | 38.7 |
-| 20 | 1.1249 | 44.2 | 1.1095 | 42.3 |
-| 25 | 0.9853 | 48.1 | 0.9782 | 45.8 |
-| 30 | 0.8427 | 51.7 | 0.8654 | 48.2 |
+
 
 **Final Validation Accuracy:** ≈ **48.2%**  
 **Final Training Accuracy:** ≈ **51.7%**
