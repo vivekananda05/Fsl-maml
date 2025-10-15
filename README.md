@@ -193,7 +193,7 @@ python test_cub.py
 
 | Dataset        | Task Type | Backbone         | Inner Steps | Mean Acc (%) | Std Dev |
 |----------------|------------|------------------|-------------|--------------|----------|
-| CIFAR-100      | 10-way 1-shot | MobileNetV3-Small | 1 | ~48.5 | ±2.4 |
-| CUB-200-2011   | 10-way 1-shot | MobileNetV3-Small | 1 | ~46.3 | ±2.8 |
+| CIFAR-100      | 10-way 1-shot | MobileNetV3-Small | 1 | 55.74 | ±7.17 |
+| CUB-200-2011   | 10-way 1-shot | MobileNetV3-Small | 1 | 18.50 | ±4.73 |
 
 ---
