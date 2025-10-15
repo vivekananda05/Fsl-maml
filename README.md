@@ -148,7 +148,7 @@ The script:
 
 Training curves are saved to:
 ```
-fsl_output/maml_training_curves.png
+fsl_output/maml_training_curves_7.png
 ```
 
 Example output:
@@ -165,10 +165,12 @@ Meta-train steps: 100%|██████████| 200/200 [07:09<00:00,  2.
 The model was trained on **CIFAR-100** (10-way 1-shot) for 30 epochs.  
 Below are the summarized results:
 
+<p align="center">
+  <img src="fsl_output/maml_training_curves_7.png" alt="MAML Architecture Diagram" width="500"/>
+</p> 
 
-
-**Final Validation Accuracy:** ≈ **48.2%**  
-**Final Training Accuracy:** ≈ **51.7%**
+**Final Training Accuracy:** ≈ **77.98%**  
+**Final Validation Accuracy:** ≈ **43.52%**
 
 ---
 
