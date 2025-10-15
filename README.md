@@ -172,6 +172,7 @@ Below are the summarized results:
 **Final Training Accuracy:** ≈ **77.98%**  
 **Final Validation Accuracy:** ≈ **43.52%**
 
+The maximum validation is 44.95% at 16th epoch
 ---
 
 ## 🧪 Meta-Testing
@@ -193,7 +194,7 @@ python test_cub.py
 
 | Dataset        | Task Type | Backbone         | Inner Steps | Mean Acc (%) | Std Dev |
 |----------------|------------|------------------|-------------|--------------|----------|
-| CIFAR-100      | 10-way 1-shot | MobileNetV3-Small | 1 | 55.74 | ±7.17 |
-| CUB-200-2011   | 10-way 1-shot | MobileNetV3-Small | 1 | 18.50 | ±4.73 |
+| CIFAR-100      | 10-way 1-shot | MobileNetV3-Small | 50 | 55.74 | ±7.17 |
+| CUB-200-2011   | 10-way 1-shot | MobileNetV3-Small | 50 | 18.50 | ±4.73 |
 
 ---
