@@ -9,8 +9,6 @@ This repository presents a **complete PyTorch implementation** of **Model-Agnost
 **Model-Agnostic Meta-Learning (MAML)** enables models to rapidly adapt to new tasks with only a few samples.  
 The goal is to learn an initialization that generalizes well across unseen tasks — the foundation of **Few-Shot Learning (FSL)**.
 
-This repository implements MAML for image classification tasks, emphasizing **efficiency**, **clarity**, and **reproducibility**.
-
 ---
 ## 📖 MAML
 
